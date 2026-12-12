@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Resources | CyberSec Hub</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* --- SAME BASE & HEADER STYLES AS CYBERSECURITY.HTML --- */
+        :root {
+            --color-primary: #04AA6D;
+            --color-primary-dark: #059862;
+            --color-text: #333333;
+            --color-text-light: #666666;
+            --color-bg: #ffffff;
+            --color-bg-alt: #f9f9f9;
+            --color-border: #dddddd;
+            --font-main: 'Inter', system-ui, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        [data-theme="dark"] {
+            --color-text: #f3f4f6;
+            --color-text-light: #9ca3af;
+            --color-bg: #111827;
+            --color-bg-alt: #1f2937;
+            --color-border: #374151;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--color-text);
+            background-color: var(--color-bg);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- HEADER (Identical to cybersecurity.html) --- */
+        .site-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            height: 70px;
+            background-color: var(--color-bg);
+            border-bottom: 1px solid var(--color-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-shrink: 0;
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .header-brand-icon {
+            color: var(--color-primary);
+        }
+
+        .header-nav {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--color-text-light);
+            transition: color 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--color-primary);
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            background-color: var(--color-bg);
+            min-width: 200px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            z-index: 1000;
+            top: 100%;
+            left: 0;
+            padding: 10px 0;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-item {
+            display: block;
+            padding: 10px 20px;
+            color: var(--color-text);
+            font-size: 0.95rem;
+        }
+
+        .dropdown-item:hover {
+            background-color: var(--color-bg-alt);
+            color: var(--color-primary);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--color-text-light);
+            display: flex;
+            align-items: center;
+        }
+
+        .theme-toggle .moon {
+            display: none;
+        }
+
+        [data-theme="dark"] .theme-toggle .sun {
+            display: none;
+        }
+
+        [data-theme="dark"] .theme-toggle .moon {
+            display: block;
+        }
+
+        /* --- MAIN LAYOUT --- */
+        .main-layout {
+            display: flex;
+            flex-grow: 1;
+            overflow: hidden;
+        }
+
+        /* --- SIDEBAR (W3Schools Style) --- */
+        .sidebar {
+            width: 260px;
+            background-color: #E7E9EB;
+            border-right: 1px solid var(--color-border);
+            flex-shrink: 0;
+            height: 100%;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        [data-theme="dark"] .sidebar {
+            background-color: var(--color-bg-alt);
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: #b0b0b0;
+            border-radius: 4px;
+        }
+
+        .sidebar-header {
+            padding: 15px 20px;
+            font-size: 16px;
+            font-weight: 600;
+            border-bottom: 1px solid #ccc;
+            background-color: #f1f1f1;
+        }
+
+        [data-theme="dark"] .sidebar-header {
+            background-color: var(--color-bg);
+        }
+
+        .sidebar ul {
+            list-style-type: none;
+        }
+
+        .sidebar li a {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: var(--color-text);
+            font-size: 15px;
+            border-bottom: 1px solid #d4d4d4;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .sidebar li a:hover {
+            background-color: #ccc;
+        }
+
+        .sidebar li.active>a {
+            background-color: var(--color-primary);
+            color: #ffffff;
+        }
+
+        .arrow {
+            font-size: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar li.active>a .arrow {
+            color: #ffffff;
+        }
+
+        .arrow.open {
+            transform: rotate(180deg);
+        }
+
+        .sub-menu {
+            display: none;
+            background-color: #f9f9f9;
+        }
+
+        [data-theme="dark"] .sub-menu {
+            background-color: var(--color-bg);
+        }
+
+        .sub-menu.active {
+            display: block;
+        }
+
+        .sub-menu li a {
+            padding: 10px 20px 10px 40px;
+            font-size: 14px;
+            color: var(--color-text-light);
+            border-bottom: none;
+        }
+
+        .sub-menu li a:hover {
+            background-color: #e7e7e7;
+            color: #000;
+        }
+
+        .sub-menu li.active a {
+            background-color: #e7f3e8;
+            color: #000;
+            font-weight: 600;
+            border-left: 4px solid var(--color-primary);
+        }
+
+        [data-theme="dark"] .sub-menu li.active a {
+            background-color: #1f2937;
+            color: #fff;
+        }
+
+        /* --- CONTENT AREA --- */
+        .content-area {
+            flex-grow: 1;
+            padding: 40px 60px;
+            overflow-y: auto;
+            height: 100%;
+        }
+
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .content-box h1 {
+            font-size: 38px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid var(--color-border);
+            padding-bottom: 15px;
+        }
+
+        .content-box h2 {
+            font-size: 26px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-weight: 400;
+            color: var(--color-primary);
+        }
+
+        .content-box h3 {
+            font-size: 20px;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .content-box p {
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--color-text);
+            margin-bottom: 15px;
+        }
+
+        .content-box ul {
+            margin-left: 20px;
+            margin-bottom: 20px;
+            font-size: 16px;
+            list-style-type: disc;
+        }
+
+        .content-box li {
+            margin-bottom: 8px;
+        }
+
+        .content-box hr {
+            border: 0;
+            border-top: 1px solid var(--color-border);
+            margin: 25px 0;
+        }
+
+        .example-box {
+            background-color: #E7F3E8;
+            border-left: 4px solid var(--color-primary);
+            padding: 15px 20px;
+            margin: 20px 0;
+            font-size: 15px;
+        }
+
+        [data-theme="dark"] .example-box {
+            background-color: #1f2937;
+        }
+
+        .warning-box {
+            background-color: #FEF3C7;
+            border-left: 4px solid #F59E0B;
+            padding: 15px 20px;
+            margin: 20px 0;
+        }
+
+        [data-theme="dark"] .warning-box {
+            background-color: #374151;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 15px;
+        }
+
+        .data-table th,
+        .data-table td {
+            border: 1px solid var(--color-border);
+            padding: 10px 15px;
+            text-align: left;
+        }
+
+        .data-table th {
+            background-color: var(--color-bg-alt);
+            font-weight: 600;
+        }
+
+        .data-table tr:nth-child(even) {
+            background-color: var(--color-bg-alt);
+        }
+
+        /* Resource specific styles */
+        .resource-category {
+            margin-bottom: 30px;
+            background: var(--color-bg-alt);
+            border-radius: 8px;
+            padding: 20px;
+            border: 1px solid var(--color-border);
+        }
+
+        .resource-category h3 {
+            margin-top: 0;
+            color: var(--color-primary);
+            border-bottom: 1px solid var(--color-border);
+            padding-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .resource-item {
+            margin-bottom: 15px;
+            padding-left: 15px;
+            border-left: 3px solid var(--color-primary);
+        }
+
+        .resource-item strong {
+            display: block;
+            color: var(--color-text);
+            font-size: 1.05rem;
+        }
+
+        .resource-item span {
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+        }
+
+        .resource-link {
+            display: inline-block;
+            margin-top: 5px;
+            font-size: 0.9rem;
+            color: var(--color-primary);
+            text-decoration: underline;
+        }
+
+        .resource-link:hover {
+            color: var(--color-primary-dark);
+        }
+
+        @media (max-width: 768px) {
+            .main-layout {
+                flex-direction: column;
+                overflow: auto;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+            }
+
+            .content-area {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <a href="index.html" class="header-brand">
+            <div class="header-brand-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" />
+                    <path d="M12 6v6l4 2" />
+                </svg>
+            </div>
+            <span>CyberSec Hub</span>
+        </a>
+
+        <nav class="header-nav">
+            <a href="index.html" class="nav-link">Dashboard</a>
+            <div class="dropdown">
+                <a href="#" class="nav-link">
+                    Courses
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 9l6 6 6-6" />
+                    </svg>
+                </a>
+                <div class="dropdown-menu">
+                    <a href="cybersecurity.html" class="dropdown-item">Cybersecurity</a>
+                </div>
+            </div>
+            <a href="resources.html" class="nav-link active">Resources</a>
+            <a href="#" class="nav-link">Assessments</a>
+        </nav>
+
+        <div class="header-actions">
+            <button class="theme-toggle" id="theme-toggle" aria-label="Switch theme">
+                <svg class="sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2">
+                    <circle cx="12" cy="12" r="5" />
+                    <line x1="12" y1="1" x2="12" y2="3" />
+                    <line x1="12" y1="21" x2="12" y2="23" />
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                    <line x1="1" y1="12" x2="3" y2="12" />
+                    <line x1="21" y1="12" x2="23" y2="12" />
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                </svg>
+                <svg class="moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+            </button>
+            <button class="user-menu-trigger"><span>👤 Sign In</span></button>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="main-layout">
+
+        <!-- W3SCHOOLS STYLE SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-header">Learning Resources</div>
+            <ul>
+                <!-- Unit 1 -->
+                <li>
+                    <a onclick="toggleSidebar('unit1', this)">
+                        UNIT - 1: Intro to Cyberspace
+                        <span class="arrow">▼</span>
+                    </a>
+                    <ul class="sub-menu" id="unit1">
+                        <li><a onclick="showContent('res-u1')">Resources for Unit 1</a></li>
+                    </ul>
+                </li>
+
+                <!-- Unit 2 -->
+                <li>
+                    <a onclick="toggleSidebar('unit2', this)">
+                        UNIT - 2: Cyber Threats
+                        <span class="arrow">▼</span>
+                    </a>
+                    <ul class="sub-menu" id="unit2">
+                        <li><a onclick="showContent('res-u2')">Resources for Unit 2</a></li>
+                    </ul>
+                </li>
+
+                <!-- Unit 3 -->
+                <li>
+                    <a onclick="toggleSidebar('unit3', this)">
+                        UNIT - 3: Personal Safety
+                        <span class="arrow">▼</span>
+                    </a>
+                    <ul class="sub-menu" id="unit3">
+                        <li><a onclick="showContent('res-u3')">Resources for Unit 3</a></li>
+                    </ul>
+                </li>
+
+                <!-- Unit 4 -->
+                <li>
+                    <a onclick="toggleSidebar('unit4', this)">
+                        UNIT - 4: Privacy & Laws
+                        <span class="arrow">▼</span>
+                    </a>
+                    <ul class="sub-menu" id="unit4">
+                        <li><a onclick="showContent('res-u4')">Resources for Unit 4</a></li>
+                    </ul>
+                </li>
+
+                <!-- Unit 5 (Active by default) -->
+                <li class="active">
+                    <a onclick="toggleSidebar('unit5', this)">
+                        UNIT - 5: Cyber Hygiene
+                        <span class="arrow open">▼</span>
+                    </a>
+                    <ul class="sub-menu active" id="unit5">
+                        <li class="active"><a onclick="showContent('res-u5')">Resources for Unit 5</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- CONTENT AREA -->
+        <main class="content-area">
+
+            <!-- UNIT 1 RESOURCES -->
+            <div id="res-u1" class="content-section">
+                <div class="content-box">
+                    <h1>Unit 1: Introduction to Cyberspace & Cybersecurity</h1>
+                    <p>Official resources, whitepapers, and videos covering the evolution of cyberspace, the CIA Triad,
+                        and foundational security concepts.</p>
+                    <hr>
+
+                    <div class="resource-category">
+                        <h3>1. Introduction to Cyberspace & Evolution</h3>
+                        <div class="resource-item">
+                            <strong>CERT-In Advisories & Initiatives</strong>
+                            <span>Official website for national cybersecurity initiatives.</span>
+                            <br><a href="https://www.cert-in.org.in/" class="resource-link" target="_blank">Visit
+                                CERT-In</a>
+                        </div>
+                        <div class="resource-item">
+                            <strong>NIST Cybersecurity Framework (CSF) 2.0</strong>
+                            <span>Whitepaper (CSWP 29, Feb 2024) covering Govern, Identify, Protect, Detect, Respond,
+                                Recover.</span>
+                            <br><a href="https://csrc.nist.gov/pubs/cswp/29/final" class="resource-link"
+                                target="_blank">Read NIST CSF 2.0</a>
+                        </div>
+                        <div class="resource-item">
+                            <strong>CERT-In White Papers & Awareness Booklets</strong>
+                            <span>Downloadable guides for public awareness.</span>
+                            <br><a href="https://www.cert-in.org.in/s2cMainServlet?pageid=PUBWLIST"
+                                class="resource-link" target="_blank">View Whitepapers</a>
+                        </div>
+                        <div class="resource-item">
+                            <strong>Video: What is the CIA Triad?</strong>
+                            <span>By IBM Technology (Foundational security framing)</span>
+                            <br><a
+                                href="https://www.youtube.com/results?search_query=What+is+the+CIA+Triad+IBM+Technology"
+                                class="resource-link" target="_blank">Search on YouTube</a>
+                        </div>
+                    </div>
+
+                    <div class="resource-category">
+                        <h3>2. Information Security & CIA Triad</h3>
+                        <div class="resource-item">
+                            <strong>National Cyber Security Awareness Portal (India)</strong>
+                            <span>Linked via CERT-In's awareness resources.</span>
+                        </div>
+                        <div class="resource-item">
+                            <strong>Cisco Networking Academy – Introduction to Cybersecurity</strong>
+                            <span>Free course covering organizational data, digital footprints, and core security
+                                concepts.</span>
+                            <br><a href="https://www.netacad.com/courses/cybersecurity/introduction-cybersecurity"
+                                class="resource-link" target="_blank">Enroll on Cisco NetAcad</a>
+                        </div>
+                        <div class="resource-item">
+                            <strong>CERT-In: Guidelines on Information Security Practices</strong>
+                            <span>Includes 15 Elemental Cyber Defense Controls for MSMEs.</span>
+                        </div>
+                        <div class="resource-item">
+                            <strong>Video: CIA Triad by Neso Academy</strong>
+                            <br><a href="https://www.youtube.com/results?search_query=CIA+Triad+Neso+Academy"
+                                class="resource-link" target="_blank">Search on YouTube</a>
+                        </div>
+                        <div class="resource-item">
+                            <strong>Video: CIA Triad by Gate Smashers</strong>
+                            <br><a href="https://www.youtube.com/results?search_query=CIA+Triad+Gate+Smashers"
+                                class="resource-link" target="_blank">Search on YouTube</a>
+                        </div>
+                    </div>
+
+                    <div class="resource-category">
+                        <h3>3. Cyber Threat Actors & Ethics</h3>
+                        <div class="resource-item">
+                            <strong>Cisco NetAcad – Cyber Attackers & Legal Issues</strong>
+                            <span>Modules on threat actors, behavior, and ethical issues.</span>
+                        </div>
+                        <div class="resource-item">
+                            <strong>CERT-In Cyber Smart Classroom Booklet</strong>
+                            <span>Available in multiple Indian languages.</span>
+                            <br><a href="https://www.cert-in.org.in/s2cMainServlet?pageid=PUBWLIST"
+                                class="resource-link" target="_blank">View Booklets</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- UNIT 2 RESOURCES -->
+            <div id="res-u2" class="content-section">
+                <div class="content-box">
+                    <h1>Unit 2: Cyber Threats, Cybercrime & Social Engineering</h1>
+                    <p>Resources covering malware, attack lifecycles, phishing, and social engineering.</p>
+                    <hr>
+
+                    <div class="resource-category">
+                        <h3>1. Cyber Threats, Malware & Attack Lifecycle</h3>
+                        <div class="resource-item">
+                            <strong>OWASP Foundation</strong>
+                            <span>Application security guidance, vulnerability references, and training apps.</span>
+                            <br><a href="https://owasp.org/" class="resource-link" target="_blank">Visit OWASP</a>
+                        </div>
+                        <div class="resource-item">
+                            <strong>INDIA RANSOMWARE REPORT</strong>
+                            <span>Available on CERT-In White Papers.</span>
+                            <br><a href="https://www.cert-in.org.in/s2cMainServlet?pageid=PUBWLIST"
+                                class="resource-link" target="_blank">View Report</a>
+                        </div>
+                        <div class="resource-item">
+                            <strong>Video: Every Cyber Attack Explained in 5 Minutes</strong>
+                            <span>By Technology Explained</span>
+                            <br><a
+                                href="https://www.youtube.com/results?search_query=Every+Cyber+Attack+Explained+in+5+Minutes+Technology+Explained"
+                                class="resource-link" target="_blank">Search on YouTube</a>
+                        </div>
+                        <div class="resource-item">
+                            <strong>Video: Cyber Attacks Explained</strong>
+                            <span>By NIIT (Phishing, Ransomware, Malware & Trojans)</span>
+                            <br><a href="https://www.youtube.com/results?search_query=Cyber+Attacks+Explained+NIIT"
+                                class="resource-link" target="_blank">Search on YouTube</a>
+                        </div>
+                    </div>
+
+                    <div class="resource-category">
+                        <h3>2. Phishing, Social Engineering & Identity Theft</h3>
+                        <div class="resource-item">
+                            <strong>CERT-In Phishing Advisories</strong>
+                            <span>Advisories on phishing, credential abuse, and payment workflow threats.</span>
+                        </div>
+                        <div class="resource-item">
+                            <strong>Whitepaper: Phishing Attacks and Countermeasures</strong>
+                            <span>Available via CERT-In White Papers.</span>
+                        </div>
+                        <div class="resource-item">
+                            <strong>Video: Phishing Attack | Ethical Hacking</strong>
+                            <span>By Gate Smashers</span>
+                            <br><a href="https://www.youtube.com/results?search_query=Phishing+Attack+Gate+Smashers"
+                                class="resource-link" target="_blank">Search on YouTube</a>
+                        </div>
+                        <div class="resource-item">
+                            <strong>Video: Phishing Explained In 6 Minutes</strong>
+                            <span>By Simplilearn</span>
+                            <br><a href="https://www.youtube.com/results?search_query=Phishing+Explained+Simplilearn"
+                                class="resource-link" target="_blank">Search on YouTube</a>
+                        </div>
+                    </div>
+
+                    <div class="resource-category">
+                        <h3>3. Insider Threats, AI Threats & Deepfakes</h3>
+                        <div class="resource-item">
+                            <strong>CERT-In AI Advisories</strong>
+                            <span>Advisories on AI-driven agentic offensive frameworks and escalation of AI
+                                attacks.</span>
+                        </div>
+                        <div class="resource-item">
+                            <strong>Whitepaper: Blueprint for Reducing Exposure Against AI-Assisted
+                                Vulnerabilities</strong>
+                            <span>Available on CERT-In.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- UNIT 3 RESOURCES -->
+            <div id="res-u3" class="content-section">
+                <div class="content-box">
+                    <h1>Unit 3: Personal Cyber Safety & Technologies</h1>
+                    <p>Resources for password management, MFA, secure browsing, and device safety.</p>
+                    <hr>
+
+                    <div class="resource-category">
+                        <h3>1. Password Management & MFA</h3>
+                        <div class="resource-item">
+                            <strong>NIST CSF Self-Assessment Resources</strong>
+                            <br><a href="https://www.nist.gov/cyberframework" class="resource-link"
+                                target="_blank">Visit NIST</a>
+                        </div>
+                        <div class="resource-item">
+                            <strong>OWASP Authentication Resources</strong>
+                            <br><a href="https://owasp.org/www-project-top-ten/" class="resource-link"
+                                target="_blank">View OWASP Top 10</a>
+                        </div>
+                        <div class="resource-item">
+                            <strong>Video: What is Multi-Factor Authentication?</strong>
+                            <span>By IBM Technology</span>
+                            <br><a
+                                href="https://www.youtube.com/results?search_query=What+is+Multi-Factor+Authentication+IBM+Technology"
+                                class="resource-link" target="_blank">Search on YouTube</a>
+                        </div>
+                        <div class="resource-item">
+                            <strong>Video: KeePassXC Tutorial</strong>
+                            <span>By Bitwise Basics (How Password Managers Work)</span>
+                            <br><a href="https://www.youtube.com/results?search_query=KeePassXC+Tutorial+Bitwise+Basics"
+                                class="resource-link" target="_blank">Search on YouTube</a>
+                        </div>
+                    </div>
+
+                    <div class="resource-category">
+                        <h3>2. Email, Mobile, Cloud & Networks</h3>
+                        <div class="resource-item">
+                            <strong>Cisco NetAcad – Protecting Devices & Networks</strong>
+                            <span>Modules on data maintenance and network security.</span>
+                        </div>
+                        <div class="resource-item">
+                            <strong>CERT-In Advisory: Preventing Data Breaches / Data Leaks</strong>
+                            <span>Advisory CIAD-2021-0004.</span>
+                        </div>
+                        <div class="resource-item">
+                            <strong>Video: Cloud Security Fundamentals</strong>
+                            <span>Identity and Authentication by Daniel Baker</span>
+                            <br><a
+                                href="https://www.youtube.com/results?search_query=Cloud+Security+Fundamentals+Identity+Authentication+Daniel+Baker"
+                                class="resource-link" target="_blank">Search on YouTube</a>
+                        </div>
+                    </div>
+
+                    <div class="resource-category">
+                        <h3>3. Cryptography & Safe Use of AI Tools</h3>
+                        <div class="resource-item">
+                            <strong>CERT-In Advisory: Advancing Cryptographic Security (AI & Quantum)</strong>
+                            <span>Advisory on post-quantum cryptography.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- UNIT 4 RESOURCES -->
+            <div id="res-u4" class="content-section">
+                <div class="content-box">
+                    <h1>Unit 4: Privacy, Cyber Ethics & Cyber Laws</h1>
+                    <p>Resources for data protection, the IT Act, and cybercrime reporting.</p>
+                    <hr>
+
+                    <div class="resource-category">
+                        <h3>1. Data Protection, Privacy & Cyber Ethics</h3>
+                        <div class="resource-item">
+                            <strong>Cisco NetAcad – Data Privacy & Legal Issues</strong>
+                            <span>Modules on "Who Owns Your Data?" and safeguarding privacy.</span>
+                        </div>
+                        <div class="resource-item">
+                            <strong>Whitepaper: Digital Hygiene and Security Habits</strong>
+                            <span>Common Cause India Publication.</span>
+                        </div>
+                        <div class="resource-item">
+                            <strong>Video: Cyber Security & Data Privacy (CMA Final)</strong>
+                            <span>By CA Shivangi Agrawal (Hinglish)</span>
+                            <br><a
+                                href="https://www.youtube.com/results?search_query=Cyber+Security+Data+Privacy+CA+Shivangi+Agrawal"
+                                class="resource-link" target="_blank">Search on YouTube</a>
+                        </div>
+                    </div>
+
+                    <div class="resource-category">
+                        <h3>2. Cyber Laws in India & IT Act</h3>
+                        <div class="resource-item">
+                            <strong>Information Technology Act, 2000 (Summary)</strong>
+                            <span>GeeksforGeeks summary of key sections, penalties, and rules.</span>
+                            <br><a href="https://www.geeksforgeeks.org/information-technology-act-2000/"
+                                class="resource-link" target="_blank">Read on GeeksforGeeks</a>
+                        </div>
+                        <div class="resource-item">
+                            <strong>CERT-In: Directions under Section 70B</strong>
+                            <span>Official act, rules, and regulations.</span>
+                            <br><a href="https://www.cert-in.org.in/" class="resource-link" target="_blank">Visit
+                                CERT-In</a>
+                        </div>
+                        <div class="resource-item">
+                            <strong>Whitepaper: An Overview of the IT Act, 2000 & Cyber Crimes</strong>
+                            <span>CERT-In PDF.</span>
+                        </div>
+                        <div class="resource-item">
+                            <strong>Video: Indian Cyber Law Explained | IT Act 2000 Simplified</strong>
+                            <span>By PRAMOD CYBER LAB</span>
+                            <br><a
+                                href="https://www.youtube.com/results?search_query=Indian+Cyber+Law+Explained+IT+Act+2000+PRAMOD+CYBER+LAB"
+                                class="resource-link" target="_blank">Search on YouTube</a>
+                        </div>
+                    </div>
+
+                    <div class="resource-category">
+                        <h3>3. Reporting, Evidence & Social Media</h3>
+                        <div class="resource-item">
+                            <strong>CERT-In Reporting Resources</strong>
+                            <span>Advisories on how to report cybercrimes.</span>
+                        </div>
+                        <div class="resource-item">
+                            <strong>IT Act 2000 - Intermediary Guidelines</strong>
+                            <span>GeeksforGeeks context on grievance redressal.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- UNIT 5 RESOURCES (Active by default) -->
+            <div id="res-u5" class="content-section active">
+                <div class="content-box">
+                    <h1>Unit 5: Cyber Hygiene & Secure Digital Practices</h1>
+                    <p>Resources for risk awareness, digital transactions, social media safety, and incident response.
+                    </p>
+                    <hr>
+
+                    <div class="resource-category">
+                        <h3>1. Risk Awareness, Passwords & Secure Browsing</h3>
+                        <div class="resource-item">
+                            <strong>Cisco Networking Academy – Introduction to Cybersecurity</strong>
+                            <span>Free self-paced modules and Cyber Best Practices badge.</span>
+                            <br><a href="https://www.netacad.com/courses/cybersecurity/introduction-cybersecurity"
+                                class="resource-link" target="_blank">Enroll on Cisco NetAcad</a>
+                        </div>
+                        <div class="resource-item">
+                            <strong>NIST Cybersecurity Framework 2.0</strong>
+                            <br><a href="https://csrc.nist.gov/pubs/cswp/29/final" class="resource-link"
+                                target="_blank">Read NIST CSF 2.0</a>
+                        </div>
+                        <div class="resource-item">
+                            <strong>Video: What is Multi-Factor Authentication?</strong>
+                            <span>By IBM Technology</span>
+                        </div>
+                        <div class="resource-item">
+                            <strong>Video: KeePassXC Tutorial</strong>
+                            <span>By Bitwise Basics</span>
+                        </div>
+                    </div>
+
+                    <div class="resource-category">
+                        <h3>2. Digital Transactions, Social Media & IoT</h3>
+                        <div class="resource-item">
+                            <strong><a
+                                    href="https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2110405&ut&reg=48&lang=2">–
+                                    Digital Payment Transactions Surge</a></strong>
+                            <span>Overview of digital payment growth and RBI/NPCI fraud-prevention initiatives.</span>
+                        </div>
+                        <div class="resource-item">
+                            <strong><a href="https://www.cert-in.org.in/">Cyber Security Guidelines for Smart City
+                                    Infrastructure</a></strong>
+                            <span>Advisories on IoT and emerging tech risks.</span>
+                        </div>
+                        <div class="resource-item">
+                            <strong>Whitepaper: Digital Hygiene and Security Habits</strong>
+                            <span>Common Cause India Publication.</span>
+                        </div>
+                        <div class="resource-item">
+                            <strong>Whitepaper: Emerging Technologies in IoT</strong>
+                            <span>Flolive White Paper.</span>
+                        </div>
+                        <div class="resource-item">
+                            <strong>Video: Every Cyber Attack Explained in 5 Minutes</strong>
+                            <span>By Technology Explained</span>
+                        </div>
+                    </div>
+
+                    <div class="resource-category">
+                        <h3>3. Incident Awareness & Best Practices</h3>
+                        <div class="resource-item">
+                            <strong>CERT-In Incident Response Advisories</strong>
+                            <span>Do's and Don'ts for incident handling.</span>
+                        </div>
+                        <div class="resource-item">
+                            <strong>CERT-In Do's and Don'ts & Safer Internet Day Booklet 2026</strong>
+                            <br><a href="https://www.cert-in.org.in/s2cMainServlet?pageid=PUBWLIST"
+                                class="resource-link" target="_blank">View Booklets</a>
+                        </div>
+                        <div class="resource-item">
+                            <strong>Video: Cyber Attacks Explained</strong>
+                            <span>By NIIT</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- JS Logic -->
+    <script>
+        // Sidebar Dropdown Toggle
+        function toggleSidebar(menuId, element) {
+            const menu = document.getElementById(menuId);
+            const arrow = element.querySelector('.arrow');
+
+            if (menu.classList.contains('active')) {
+                menu.classList.remove('active');
+                arrow.classList.remove('open');
+            } else {
+                menu.classList.add('active');
+                arrow.classList.add('open');
+            }
+        }
+
+        // Content Switching
+        function showContent(sectionId) {
+            // 1. Hide all sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(sec => sec.classList.remove('active'));
+
+            // 2. Show selected section
+            document.getElementById(sectionId).classList.add('active');
+
+            // 3. Remove active class from all sidebar links
+            const allLinks = document.querySelectorAll('.sidebar a');
+            allLinks.forEach(link => link.parentElement.classList.remove('active'));
+
+            // 4. Add active class to clicked link
+            const clickedLink = event.currentTarget;
+            clickedLink.parentElement.classList.add('active');
+
+            // 5. Make sure parent Unit is highlighted
+            const parentUnit = clickedLink.closest('.sub-menu').parentElement;
+            parentUnit.classList.add('active');
+
+            // Scroll content to top
+            document.querySelector('.content-area').scrollTop = 0;
+        }
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        });
+    </script>
+</body>
+
+</html>
