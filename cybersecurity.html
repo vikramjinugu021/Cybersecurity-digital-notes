@@ -408,19 +408,53 @@
         }
 
         @media (max-width: 768px) {
+            .header-nav {
+                display: none;
+                /* Hide top nav on mobile */
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+                /* Show hamburger menu */
+            }
+
             .main-layout {
-                flex-direction: column;
-                overflow: auto;
+                flex-direction: row;
+                /* Keep row for sidebar overlay */
             }
 
             .sidebar {
-                width: 100%;
-                height: auto;
+                position: absolute;
+                top: 0;
+                left: 0;
+                height: 100%;
+                transform: translateX(-100%);
+                /* Hide off-screen */
+                box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+                /* Slide in */
             }
 
             .content-area {
                 padding: 20px;
             }
+
+
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* ADD THIS EXACTLY HERE */
+        .mobile-menu-toggle {
+            display: none;
+            /* Hides it on laptops and desktops */
         }
     </style>
 </head>
@@ -437,6 +471,14 @@
             </div>
             <span>CyberSec Hub</span>
         </a>
+
+        <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle menu">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+        </button>
 
         <nav class="header-nav">
             <!-- DASHBOARD LINK ADDED -->
@@ -482,6 +524,7 @@
 
     <!-- Main Layout -->
     <div class="main-layout">
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
 
         <!-- W3SCHOOLS STYLE SIDEBAR -->
         <aside class="sidebar">
@@ -4070,9 +4113,39 @@
             const parentUnit = clickedLink.closest('.sub-menu').parentElement;
             parentUnit.classList.add('active');
 
+            // 6. Close sidebar on mobile after clicking a link
+            if (window.innerWidth <= 768) {
+                closeSidebar();
+            }
+
             // Scroll content to top
             document.querySelector('.content-area').scrollTop = 0;
         }
+
+        // --- MOBILE SIDEBAR LOGIC ---
+        const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+
+        function openSidebar() {
+            sidebar.classList.add('active');
+            overlay.classList.add('active');
+        }
+
+        function closeSidebar() {
+            sidebar.classList.remove('active');
+            overlay.classList.remove('active');
+        }
+
+        mobileMenuToggle.addEventListener('click', () => {
+            if (sidebar.classList.contains('active')) {
+                closeSidebar();
+            } else {
+                openSidebar();
+            }
+        });
+
+        overlay.addEventListener('click', closeSidebar);
 
         // NEW: Handle hash navigation on page load
         window.addEventListener('DOMContentLoaded', () => {
