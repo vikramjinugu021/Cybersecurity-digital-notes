@@ -12,7 +12,7 @@
         rel="stylesheet">
 
     <style>
-        /* --- SAME BASE & HEADER STYLES AS INDEX --- */
+        /* --- BASE & HEADER STYLES --- */
         :root {
             --color-primary: #04AA6D;
             --color-primary-dark: #059862;
@@ -59,7 +59,6 @@
             list-style: none;
         }
 
-        /* --- HEADER (Identical to index) --- */
         .site-header {
             display: flex;
             align-items: center;
@@ -169,14 +168,28 @@
             display: block;
         }
 
-        /* --- MAIN LAYOUT --- */
+        /* --- DEFAULT DESKTOP LAYOUT --- */
+        /* Hide the hamburger menu on desktop */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--color-text);
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        /* Hide the dark overlay on desktop */
+        .sidebar-overlay {
+            display: none;
+        }
+
         .main-layout {
             display: flex;
             flex-grow: 1;
             overflow: hidden;
         }
 
-        /* --- SIDEBAR (W3Schools Style) --- */
         .sidebar {
             width: 260px;
             background-color: #E7E9EB;
@@ -213,16 +226,11 @@
             background-color: var(--color-bg);
         }
 
-        .sidebar ul {
-            list-style-type: none;
-        }
-
         .sidebar li a {
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding: 12px 20px;
-            text-decoration: none;
             color: var(--color-text);
             font-size: 15px;
             border-bottom: 1px solid #d4d4d4;
@@ -289,7 +297,6 @@
             color: #fff;
         }
 
-        /* --- CONTENT AREA --- */
         .content-area {
             flex-grow: 1;
             padding: 40px 60px;
@@ -397,64 +404,69 @@
             background-color: var(--color-bg-alt);
         }
 
-        .part-heading {
-            background-color: var(--color-bg-alt);
-            padding: 10px 20px;
-            border-left: 4px solid var(--color-primary);
-            font-weight: bold;
-            font-size: 1.2rem;
-            margin-top: 40px;
-            margin-bottom: 20px;
-        }
-
+        /* ========================================================= */
+        /* --- MOBILE RESPONSIVE STYLES (APPLIED ONLY ON MOBILE) --- */
+        /* ========================================================= */
         @media (max-width: 768px) {
+
+            /* Hide Desktop Nav */
             .header-nav {
                 display: none;
-                /* Hide top nav on mobile */
             }
 
+            /* Show Hamburger Icon */
             .mobile-menu-toggle {
                 display: block;
-                /* Show hamburger menu */
             }
 
+            /* Prepare layout for sliding sidebar */
             .main-layout {
-                flex-direction: row;
-                /* Keep row for sidebar overlay */
+                position: relative;
             }
 
+            /* Slide sidebar off-screen to the left */
             .sidebar {
-                position: absolute;
-                top: 0;
+                position: fixed;
+                top: 70px;
+                /* Below header */
                 left: 0;
-                height: 100%;
+                height: calc(100vh - 70px);
                 transform: translateX(-100%);
-                /* Hide off-screen */
-                box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+                /* Hide it */
+                z-index: 99;
+                box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+                transition: transform 0.3s ease;
             }
 
+            /* Show sidebar when active */
             .sidebar.active {
                 transform: translateX(0);
-                /* Slide in */
             }
 
+            /* Dark overlay to close menu */
+            .sidebar-overlay {
+                display: block;
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: rgba(0, 0, 0, 0.5);
+                z-index: 98;
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.3s ease;
+            }
+
+            .sidebar-overlay.active {
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            /* Reduce padding for mobile content */
             .content-area {
                 padding: 20px;
             }
-
-
-        }
-
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        /* ADD THIS EXACTLY HERE */
-        .mobile-menu-toggle {
-            display: none;
-            /* Hides it on laptops and desktops */
         }
     </style>
 </head>
@@ -527,7 +539,7 @@
         <div class="sidebar-overlay" id="sidebar-overlay"></div>
 
         <!-- W3SCHOOLS STYLE SIDEBAR -->
-        <aside class="sidebar">
+        <aside class="sidebar" id="sidebar">
             <div class="sidebar-header">Cybersecurity Syllabus</div>
             <ul>
                 <!-- Unit 1 -->
@@ -4078,95 +4090,90 @@
 
     <!-- JS Logic -->
     <script>
-        // Sidebar Dropdown Toggle
-        function toggleSidebar(menuId, element) {
-            const menu = document.getElementById(menuId);
-            const arrow = element.querySelector('.arrow');
+        // Wait for the DOM to fully load before running any script
+        document.addEventListener('DOMContentLoaded', () => {
 
-            if (menu.classList.contains('active')) {
-                menu.classList.remove('active');
-                arrow.classList.remove('open');
-            } else {
-                menu.classList.add('active');
-                arrow.classList.add('open');
-            }
-        }
+            // --- 1. Mobile Sidebar Toggle Logic ---
+            const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
 
-        // Content Switching
-        function showContent(sectionId) {
-            // 1. Hide all sections
-            const sections = document.querySelectorAll('.content-section');
-            sections.forEach(sec => sec.classList.remove('active'));
-
-            // 2. Show selected section
-            document.getElementById(sectionId).classList.add('active');
-
-            // 3. Remove active class from all sidebar links
-            const allLinks = document.querySelectorAll('.sidebar a');
-            allLinks.forEach(link => link.parentElement.classList.remove('active'));
-
-            // 4. Add active class to clicked link
-            const clickedLink = event.currentTarget;
-            clickedLink.parentElement.classList.add('active');
-
-            // 5. Make sure parent Unit is highlighted
-            const parentUnit = clickedLink.closest('.sub-menu').parentElement;
-            parentUnit.classList.add('active');
-
-            // 6. Close sidebar on mobile after clicking a link
-            if (window.innerWidth <= 768) {
-                closeSidebar();
+            function openSidebar() {
+                if (sidebar) sidebar.classList.add('active');
+                if (overlay) overlay.classList.add('active');
             }
 
-            // Scroll content to top
-            document.querySelector('.content-area').scrollTop = 0;
-        }
-
-        // --- MOBILE SIDEBAR LOGIC ---
-        const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
-        const sidebar = document.getElementById('sidebar');
-        const overlay = document.getElementById('sidebar-overlay');
-
-        function openSidebar() {
-            sidebar.classList.add('active');
-            overlay.classList.add('active');
-        }
-
-        function closeSidebar() {
-            sidebar.classList.remove('active');
-            overlay.classList.remove('active');
-        }
-
-        mobileMenuToggle.addEventListener('click', () => {
-            if (sidebar.classList.contains('active')) {
-                closeSidebar();
-            } else {
-                openSidebar();
+            function closeSidebar() {
+                if (sidebar) sidebar.classList.remove('active');
+                if (overlay) overlay.classList.remove('active');
             }
-        });
 
-        overlay.addEventListener('click', closeSidebar);
+            if (mobileMenuToggle) {
+                mobileMenuToggle.addEventListener('click', () => {
+                    if (sidebar.classList.contains('active')) {
+                        closeSidebar();
+                    } else {
+                        openSidebar();
+                    }
+                });
+            }
 
-        // NEW: Handle hash navigation on page load
-        window.addEventListener('DOMContentLoaded', () => {
-            const hash = window.location.hash.substring(1); // Remove '#'
+            if (overlay) {
+                overlay.addEventListener('click', closeSidebar);
+            }
 
+            // --- 2. Content Switching Logic ---
+            // We make this global so the onclick attributes in your HTML can find it
+            window.showContent = function (sectionId) {
+                const sections = document.querySelectorAll('.content-section');
+                sections.forEach(sec => sec.classList.remove('active'));
+
+                const target = document.getElementById(sectionId);
+                if (target) target.classList.add('active');
+
+                const allLinks = document.querySelectorAll('.sidebar a');
+                allLinks.forEach(link => link.parentElement.classList.remove('active'));
+
+                const clickedLink = event.currentTarget;
+                if (clickedLink) {
+                    clickedLink.parentElement.classList.add('active');
+                    clickedLink.closest('.sub-menu').parentElement.classList.add('active');
+                }
+
+                // Close sidebar automatically on mobile when a link is clicked
+                if (window.innerWidth <= 768) {
+                    closeSidebar();
+                }
+
+                document.querySelector('.content-area').scrollTop = 0;
+            };
+
+            // --- 3. Dropdown Toggle Logic ---
+            // Make this global as well
+            window.toggleSidebar = function (menuId, element) {
+                const menu = document.getElementById(menuId);
+                const arrow = element.querySelector('.arrow');
+                if (menu.classList.contains('active')) {
+                    menu.classList.remove('active');
+                    arrow.classList.remove('open');
+                } else {
+                    menu.classList.add('active');
+                    arrow.classList.add('open');
+                }
+            };
+
+            // --- 4. Hash Navigation (Load correct page from URL) ---
+            const hash = window.location.hash.substring(1);
             if (hash) {
-                // Check if the target section exists
                 const targetSection = document.getElementById(hash);
                 if (targetSection) {
-                    // Hide all sections
                     const sections = document.querySelectorAll('.content-section');
                     sections.forEach(sec => sec.classList.remove('active'));
-
-                    // Show the target section
                     targetSection.classList.add('active');
 
-                    // Update Sidebar highlighting
                     const allLinks = document.querySelectorAll('.sidebar a');
                     allLinks.forEach(link => link.parentElement.classList.remove('active'));
 
-                    // Find the specific link that matches the hash
                     let targetLink = null;
                     allLinks.forEach(link => {
                         const onclickAttr = link.getAttribute('onclick');
@@ -4177,8 +4184,6 @@
 
                     if (targetLink) {
                         targetLink.parentElement.classList.add('active');
-
-                        // Expand the parent unit
                         const parentUnit = targetLink.closest('.sub-menu').parentElement;
                         const allUnits = document.querySelectorAll('.sidebar > ul > li');
                         allUnits.forEach(unit => unit.classList.remove('active'));
@@ -4187,18 +4192,21 @@
                     }
                 }
             }
-        });
 
-        // Theme Toggle
-        const themeToggle = document.getElementById('theme-toggle');
-        const savedTheme = localStorage.getItem('theme');
-        if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+            // --- 5. Theme Toggle ---
+            const themeToggle = document.getElementById('theme-toggle');
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
 
-        themeToggle.addEventListener('click', () => {
-            const currentTheme = document.documentElement.getAttribute('data-theme');
-            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-            document.documentElement.setAttribute('data-theme', newTheme);
-            localStorage.setItem('theme', newTheme);
+            if (themeToggle) {
+                themeToggle.addEventListener('click', () => {
+                    const currentTheme = document.documentElement.getAttribute('data-theme');
+                    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                    document.documentElement.setAttribute('data-theme', newTheme);
+                    localStorage.setItem('theme', newTheme);
+                });
+            }
+
         });
     </script>
 </body>
