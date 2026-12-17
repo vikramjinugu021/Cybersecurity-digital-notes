@@ -12,7 +12,7 @@
         rel="stylesheet">
 
     <style>
-        /* --- SAME BASE & HEADER STYLES AS CYBERSECURITY.HTML --- */
+        /* --- BASE STYLES --- */
         :root {
             --color-primary: #04AA6D;
             --color-primary-dark: #059862;
@@ -59,11 +59,12 @@
             list-style: none;
         }
 
-        /* --- HEADER (Identical to cybersecurity.html) --- */
+        /* --- HEADER: desktop navigation + mobile dropdown --- */
         .site-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 20px;
             padding: 0 20px;
             height: 70px;
             background-color: var(--color-bg);
@@ -74,79 +75,68 @@
             flex-shrink: 0;
         }
 
+        .header-left {
+            display: flex;
+            align-items: center;
+            width: auto;
+            flex: 0 0 auto;
+        }
+
         .header-brand {
             display: flex;
             align-items: center;
             gap: 10px;
             font-weight: 700;
             font-size: 1.2rem;
+            white-space: nowrap;
         }
 
-        .header-brand-icon {
-            color: var(--color-primary);
-        }
+        .header-brand-icon { color: var(--color-primary); }
 
-        .header-nav {
+        .header-right {
             display: flex;
+            justify-content: flex-end;
+            align-items: center;
             gap: 20px;
-            align-items: center;
+            flex: 1 1 auto;
+            min-width: 0;
         }
 
-        .nav-link {
+        .dropdown-nav-container {
             display: flex;
             align-items: center;
-            gap: 6px;
+            justify-content: flex-end;
+            gap: clamp(12px, 1.8vw, 25px);
+            position: static;
+            min-width: 0;
+            background: transparent;
+            border: 0;
+            border-radius: 0;
+            box-shadow: none;
+        }
+
+        .dropdown-nav-container a {
+            padding: 8px 0;
+            color: var(--color-text-light);
             font-size: 0.9rem;
             font-weight: 500;
-            color: var(--color-text-light);
-            transition: color 0.2s;
-            cursor: pointer;
+            white-space: nowrap;
+            border-bottom: 2px solid transparent;
         }
 
-        .nav-link:hover,
-        .nav-link.active {
+        .dropdown-nav-container a:hover,
+        .dropdown-nav-container a.active {
             color: var(--color-primary);
-        }
-
-        .dropdown {
-            position: relative;
-            display: inline-block;
-        }
-
-        .dropdown-menu {
-            display: none;
-            position: absolute;
-            background-color: var(--color-bg);
-            min-width: 200px;
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
-            border: 1px solid var(--color-border);
-            border-radius: 8px;
-            z-index: 1000;
-            top: 100%;
-            left: 0;
-            padding: 10px 0;
-        }
-
-        .dropdown:hover .dropdown-menu {
-            display: block;
-        }
-
-        .dropdown-item {
-            display: block;
-            padding: 10px 20px;
-            color: var(--color-text);
-            font-size: 0.95rem;
-        }
-
-        .dropdown-item:hover {
-            background-color: var(--color-bg-alt);
-            color: var(--color-primary);
+            border-bottom-color: var(--color-primary);
+            background: transparent;
         }
 
         .header-actions {
             display: flex;
             align-items: center;
             gap: 15px;
+            margin-left: 4px;
+            flex: 0 0 auto;
         }
 
         .theme-toggle {
@@ -156,18 +146,51 @@
             color: var(--color-text-light);
             display: flex;
             align-items: center;
+            padding: 5px;
         }
 
-        .theme-toggle .moon {
+        .theme-toggle .moon { display: none; }
+        [data-theme="dark"] .theme-toggle .sun { display: none; }
+        [data-theme="dark"] .theme-toggle .moon { display: block; }
+
+        .user-menu-trigger {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: none;
+            border: 1px solid var(--color-border);
+            padding: 6px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: inherit;
+            color: var(--color-text);
+            white-space: nowrap;
+        }
+
+        .sidebar-open-button {
             display: none;
+            align-items: center;
+            justify-content: center;
+            min-height: 40px;
+            padding: 7px 12px;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            background: var(--color-bg);
+            color: var(--color-text);
+            font: inherit;
+            cursor: pointer;
+            white-space: nowrap;
         }
 
-        [data-theme="dark"] .theme-toggle .sun {
+        .mobile-menu-toggle {
             display: none;
-        }
-
-        [data-theme="dark"] .theme-toggle .moon {
-            display: block;
+            align-items: center;
+            justify-content: center;
+            background: none;
+            border: none;
+            color: var(--color-text);
+            cursor: pointer;
+            padding: 5px;
         }
 
         /* --- MAIN LAYOUT --- */
@@ -175,9 +198,10 @@
             display: flex;
             flex-grow: 1;
             overflow: hidden;
+            position: relative;
         }
 
-        /* --- SIDEBAR (W3Schools Style) --- */
+        /* --- SIDEBAR --- */
         .sidebar {
             width: 260px;
             background-color: #E7E9EB;
@@ -187,6 +211,7 @@
             overflow-y: auto;
             display: flex;
             flex-direction: column;
+            transition: transform 0.3s ease;
         }
 
         [data-theme="dark"] .sidebar {
@@ -214,16 +239,11 @@
             background-color: var(--color-bg);
         }
 
-        .sidebar ul {
-            list-style-type: none;
-        }
-
         .sidebar li a {
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding: 12px 20px;
-            text-decoration: none;
             color: var(--color-text);
             font-size: 15px;
             border-bottom: 1px solid #d4d4d4;
@@ -290,6 +310,24 @@
             color: #fff;
         }
 
+        .sidebar-overlay {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 98;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .sidebar-overlay.active {
+            display: block;
+            opacity: 1;
+        }
+
         /* --- CONTENT AREA --- */
         .content-area {
             flex-grow: 1;
@@ -352,53 +390,6 @@
             margin: 25px 0;
         }
 
-        .example-box {
-            background-color: #E7F3E8;
-            border-left: 4px solid var(--color-primary);
-            padding: 15px 20px;
-            margin: 20px 0;
-            font-size: 15px;
-        }
-
-        [data-theme="dark"] .example-box {
-            background-color: #1f2937;
-        }
-
-        .warning-box {
-            background-color: #FEF3C7;
-            border-left: 4px solid #F59E0B;
-            padding: 15px 20px;
-            margin: 20px 0;
-        }
-
-        [data-theme="dark"] .warning-box {
-            background-color: #374151;
-        }
-
-        .data-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 20px 0;
-            font-size: 15px;
-        }
-
-        .data-table th,
-        .data-table td {
-            border: 1px solid var(--color-border);
-            padding: 10px 15px;
-            text-align: left;
-        }
-
-        .data-table th {
-            background-color: var(--color-bg-alt);
-            font-weight: 600;
-        }
-
-        .data-table tr:nth-child(even) {
-            background-color: var(--color-bg-alt);
-        }
-
-        /* Resource specific styles */
         .resource-category {
             margin-bottom: 30px;
             background: var(--color-bg-alt);
@@ -444,15 +435,76 @@
             color: var(--color-primary-dark);
         }
 
-        @media (max-width: 768px) {
-            .main-layout {
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 900px) {
+            .site-header { gap: 10px; padding: 0 15px; }
+            .header-left { flex: 1 1 auto; min-width: 0; }
+            .header-right { flex: 0 0 auto; gap: 10px; }
+            .sidebar-open-button { display: inline-flex; }
+            .header-actions { gap: 8px; margin-left: 0; }
+            .user-menu-trigger { display: none; }
+            .sidebar {
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                left: 0;
+                height: 100%;
+                max-width: min(86vw, 340px);
+                transform: translateX(-100%);
+                box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+                z-index: 99;
+            }
+            .sidebar.active { transform: translateX(0); }
+            .sidebar-overlay { z-index: 98; }
+            .mobile-menu-toggle { display: flex; }
+            .dropdown-nav-container {
+                position: absolute;
+                top: 70px;
+                right: 15px;
+                display: none;
                 flex-direction: column;
-                overflow: auto;
+                align-items: stretch;
+                justify-content: flex-start;
+                gap: 0;
+                min-width: 210px;
+                background-color: var(--color-bg);
+                border: 1px solid var(--color-border);
+                border-radius: 8px;
+                box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+                z-index: 1000;
+            }
+            .dropdown-nav-container.active { display: flex; }
+            .dropdown-nav-container a {
+                padding: 12px 20px;
+                border-bottom: 1px solid var(--color-border);
+                border-left: 3px solid transparent;
+            }
+            .dropdown-nav-container a:last-child { border-bottom: none; }
+            .dropdown-nav-container a:hover,
+            .dropdown-nav-container a.active {
+                background-color: var(--color-bg-alt);
+                border-bottom-color: var(--color-border);
+                border-left-color: var(--color-primary);
+            }
+            .header-actions { gap: 8px; margin-left: 0; }
+            .user-menu-trigger { display: none; }
+
+            .main-layout {
+                flex-direction: row;
             }
 
             .sidebar {
-                width: 100%;
-                height: auto;
+                position: absolute;
+                top: 0;
+                left: 0;
+                height: 100%;
+                transform: translateX(-100%);
+                box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+                z-index: 99;
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
             }
 
             .content-area {
@@ -465,115 +517,188 @@
 <body>
     <!-- Header -->
     <header class="site-header">
-        <a href="index.html" class="header-brand">
-            <div class="header-brand-icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" />
-                    <path d="M12 6v6l4 2" />
-                </svg>
-            </div>
-            <span>CyberSec Hub</span>
-        </a>
-
-        <nav class="header-nav">
-            <a href="index.html" class="nav-link">Dashboard</a>
-            <div class="dropdown">
-                <a href="#" class="nav-link">
-                    Courses
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M6 9l6 6 6-6" />
+        <!-- Brand -->
+        <div class="header-left">
+            <a href="index.html" class="header-brand">
+                <div class="header-brand-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" />
+                        <path d="M12 6v6l4 2" />
                     </svg>
-                </a>
-                <div class="dropdown-menu">
-                    <a href="cybersecurity.html" class="dropdown-item">Cybersecurity</a>
                 </div>
-            </div>
-            <a href="resources.html" class="nav-link active">Resources</a>
-            <a href="#" class="nav-link">Assessments</a>
-        </nav>
+                <span>CyberSec Hub</span>
+            </a>
 
-        <div class="header-actions">
-            <button class="theme-toggle" id="theme-toggle" aria-label="Switch theme">
-                <svg class="sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2">
-                    <circle cx="12" cy="12" r="5" />
-                    <line x1="12" y1="1" x2="12" y2="3" />
-                    <line x1="12" y1="21" x2="12" y2="23" />
-                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-                    <line x1="1" y1="12" x2="3" y2="12" />
-                    <line x1="21" y1="12" x2="23" y2="12" />
-                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-                </svg>
-                <svg class="moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2">
-                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+
+        </div>
+
+        <!-- Navigation and header actions -->
+        <div class="header-right">
+            <button class="sidebar-open-button" id="sidebar-open-button" type="button" aria-controls="sidebar" aria-expanded="false">Syllabus</button>
+            <button class="mobile-menu-toggle" id="header-menu-toggle" aria-label="Toggle Navigation">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12" />
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <line x1="3" y1="18" x2="21" y2="18" />
                 </svg>
             </button>
-            <button class="user-menu-trigger"><span>👤 Sign In</span></button>
+
+            <nav class="dropdown-nav-container" id="nav-dropdown">
+                <a href="index.html">Dashboard</a>
+                <a href="cybersecurity.html">Cybersecurity Course</a>
+                <a href="resources.html" class="active">Resources</a>
+                <a href="#">Assessments</a>
+                <a href="#">Progress</a>
+                <a href="#">About</a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Switch theme">
+                    <svg class="sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5" />
+                        <line x1="12" y1="1" x2="12" y2="3" />
+                        <line x1="12" y1="21" x2="12" y2="23" />
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                        <line x1="1" y1="12" x2="3" y2="12" />
+                        <line x1="21" y1="12" x2="23" y2="12" />
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                    </svg>
+                    <svg class="moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                    </svg>
+                </button>
+                <button class="user-menu-trigger"><span>👤 Sign In</span></button>
+            </div>
         </div>
     </header>
 
     <!-- Main Layout -->
     <div class="main-layout">
+        <!-- Sidebar Overlay -->
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
 
-        <!-- W3SCHOOLS STYLE SIDEBAR -->
-        <aside class="sidebar">
-            <div class="sidebar-header">Learning Resources</div>
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">Cybersecurity Syllabus</div>
             <ul>
                 <!-- Unit 1 -->
                 <li>
                     <a onclick="toggleSidebar('unit1', this)">
-                        UNIT - 1: Intro to Cyberspace
+                        UNIT - 1: Foundations of Cyberspace
                         <span class="arrow">▼</span>
                     </a>
                     <ul class="sub-menu" id="unit1">
-                        <li><a onclick="showContent('res-u1')">Resources for Unit 1</a></li>
+                        <li><a onclick="showContent('res-u1', this)">1. Intro to Cyberspace &amp;
+                                Cybersecurity</a></li>
+                        <li><a onclick="showContent('res-u1', this)">2. Evolution of Info Systems &amp;
+                                Internet</a></li>
+                        <li><a onclick="showContent('res-u1', this)">3. Importance in Engineering &amp;
+                                Society</a></li>
+                        <li><a onclick="showContent('res-u1', this)">4. Information Security Concepts</a></li>
+                        <li><a onclick="showContent('res-u1', this)">5. CIA Triad</a></li>
+                        <li><a onclick="showContent('res-u1', this)">6. Digital Footprint &amp; Identity</a>
+                        </li>
+                        <li><a onclick="showContent('res-u1', this)">7. Security Governance Basics</a></li>
+                        <li><a onclick="showContent('res-u1', this)">8. Cyber Threat Actors</a></li>
+                        <li><a onclick="showContent('res-u1', this)">9. Engineering Ethics &amp; Digital
+                                Behavior</a></li>
+                        <li><a onclick="showContent('res-u1', this)">10. Cyber Hygiene Practices</a></li>
                     </ul>
                 </li>
 
                 <!-- Unit 2 -->
                 <li>
                     <a onclick="toggleSidebar('unit2', this)">
-                        UNIT - 2: Cyber Threats
+                        UNIT - 2: Threats, Crime &amp; Social Eng.
                         <span class="arrow">▼</span>
                     </a>
                     <ul class="sub-menu" id="unit2">
-                        <li><a onclick="showContent('res-u2')">Resources for Unit 2</a></li>
+                        <li><a onclick="showContent('res-u2', this)">1. Cyber Threats &amp;
+                                Vulnerabilities</a></li>
+                        <li><a onclick="showContent('res-u2', this)">2. Cybercrime &amp; Cyber Offenders</a>
+                        </li>
+                        <li><a onclick="showContent('res-u2', this)">3. Malware Types</a></li>
+                        <li><a onclick="showContent('res-u2', this)">4. Cyberattack Lifecycle &amp;
+                                Methods</a></li>
+                        <li><a onclick="showContent('res-u2', this)">5. Phishing, Smishing &amp; Vishing</a>
+                        </li>
+                        <li><a onclick="showContent('res-u2', this)">6. Social Engineering Attacks</a></li>
+                        <li><a onclick="showContent('res-u2', this)">7. Password Attacks &amp; Credential
+                                Theft</a></li>
+                        <li><a onclick="showContent('res-u2', this)">8. Identity Theft &amp; Financial
+                                Fraud</a></li>
+                        <li><a onclick="showContent('res-u2', this)">9. Insider Threats</a></li>
+                        <li><a onclick="showContent('res-u2', this)">10. AI-Enabled Threats &amp;
+                                Deepfakes</a></li>
+                        <li><a onclick="showContent('res-u2', this)">11. Case Studies of Major Incidents</a>
+                        </li>
                     </ul>
                 </li>
 
                 <!-- Unit 3 -->
                 <li>
                     <a onclick="toggleSidebar('unit3', this)">
-                        UNIT - 3: Personal Safety
+                        UNIT - 3: Personal Safety &amp; Technologies
                         <span class="arrow">▼</span>
                     </a>
                     <ul class="sub-menu" id="unit3">
-                        <li><a onclick="showContent('res-u3')">Resources for Unit 3</a></li>
+                        <li><a onclick="showContent('res-u3', this)">1. Password Mgmt &amp; MFA</a></li>
+                        <li><a onclick="showContent('res-u3', this)">2. Authentication &amp; Access Control</a>
+                        </li>
+                        <li><a onclick="showContent('res-u3', this)">3. Safe Browsing Practices</a></li>
+                        <li><a onclick="showContent('res-u3', this)">4. Email &amp; Communication Security</a>
+                        </li>
+                        <li><a onclick="showContent('res-u3', this)">5. Mobile Device Security</a></li>
+                        <li><a onclick="showContent('res-u3', this)">6. Cloud Security Basics</a></li>
+                        <li><a onclick="showContent('res-u3', this)">7. Secure Use of Wi-Fi &amp; Public
+                                Networks</a></li>
+                        <li><a onclick="showContent('res-u3', this)">8. Data Backup &amp; Recovery</a></li>
+                        <li><a onclick="showContent('res-u3', this)">9. Cryptography &amp; Digital
+                                Signatures</a></li>
+                        <li><a onclick="showContent('res-u3', this)">10. Safe Use of AI Tools &amp;
+                                Platforms</a></li>
                     </ul>
                 </li>
 
                 <!-- Unit 4 -->
                 <li>
                     <a onclick="toggleSidebar('unit4', this)">
-                        UNIT - 4: Privacy & Laws
+                        UNIT - 4: Privacy &amp; Laws
                         <span class="arrow">▼</span>
                     </a>
                     <ul class="sub-menu" id="unit4">
-                        <li><a onclick="showContent('res-u4')">Resources for Unit 4</a></li>
+                        <li><a onclick="showContent('res-u4', this)">1. Data Protection &amp;
+                                Privacy</a></li>
+                        <li><a onclick="showContent('res-u4', this)">2. Personal &amp; Sensitive
+                                Data</a></li>
+                        <li><a onclick="showContent('res-u4', this)">3. Cyber Ethics &amp; Behavior</a></li>
+                        <li><a onclick="showContent('res-u4', this)">4. Cyber Laws Overview</a></li>
+                        <li><a onclick="showContent('res-u4', this)">5. IT Act Provisions</a></li>
+                        <li><a onclick="showContent('res-u4', this)">6. Cybercrimes &amp; Implications</a>
+                        </li>
+                        <li><a onclick="showContent('res-u4', this)">7. Reporting &amp; Grievance</a></li>
+                        <li><a onclick="showContent('res-u4', this)">8. Digital Evidence Basics</a></li>
+                        <li><a onclick="showContent('res-u4', this)">9. Social Media Responsibility</a>
+                        </li>
                     </ul>
                 </li>
 
-                <!-- Unit 5 (Active by default) -->
+                <!-- Unit 5 -->
                 <li class="active">
                     <a onclick="toggleSidebar('unit5', this)">
                         UNIT - 5: Cyber Hygiene
                         <span class="arrow open">▼</span>
                     </a>
                     <ul class="sub-menu active" id="unit5">
-                        <li class="active"><a onclick="showContent('res-u5')">Resources for Unit 5</a></li>
+                        <li class="active"><a onclick="showContent('res-u5', this)">Risk Awareness</a></li>
+                        <li><a onclick="showContent('res-u5', this)">Password &amp; MFA</a></li>
+                        <li><a onclick="showContent('res-u5', this)">Secure Email &amp; Web</a></li>
+                        <li><a onclick="showContent('res-u5', this)">Digital Transactions</a></li>
+                        <li><a onclick="showContent('res-u5', this)">Social Media &amp; AI</a></li>
+                        <li><a onclick="showContent('res-u5', this)">IoT &amp; Emerging Tech</a></li>
+                        <li><a onclick="showContent('res-u5', this)">Incident Awareness</a></li>
                     </ul>
                 </li>
             </ul>
@@ -905,12 +1030,13 @@
                         <h3>2. Digital Transactions, Social Media & IoT</h3>
                         <div class="resource-item">
                             <strong><a
-                                    href="https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2110405&ut&reg=48&lang=2">–
-                                    Digital Payment Transactions Surge</a></strong>
+                                    href="https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2110405&ut&reg=48&lang=2">
+                                    PIB – Digital Payment Transactions Surge</a></strong>
                             <span>Overview of digital payment growth and RBI/NPCI fraud-prevention initiatives.</span>
                         </div>
                         <div class="resource-item">
-                            <strong><a href="https://www.cert-in.org.in/">Cyber Security Guidelines for Smart City
+                            <strong><a href="https://www.cert-in.org.in/">CERT-In: Cyber Security Guidelines for Smart
+                                    City
                                     Infrastructure</a></strong>
                             <span>Advisories on IoT and emerging tech risks.</span>
                         </div>
@@ -952,46 +1078,87 @@
 
     <!-- JS Logic -->
     <script>
-        // Sidebar Dropdown Toggle
-        function toggleSidebar(menuId, element) {
+        // --- HEADER NAV DROPDOWN ---
+        const headerMenuToggle = document.getElementById('header-menu-toggle');
+        const navDropdown = document.getElementById('nav-dropdown');
+
+        headerMenuToggle.addEventListener('click', () => {
+            navDropdown.classList.toggle('active');
+        });
+
+        navDropdown.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => navDropdown.classList.remove('active'));
+        });
+
+        document.addEventListener('click', (event) => {
+            if (!event.target.closest('.header-right')) {
+                navDropdown.classList.remove('active');
+            }
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') { navDropdown.classList.remove('active'); closeSidebar(); }
+        });
+
+        // --- SYLLABUS SIDEBAR + MOBILE DRAWER ---
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+        const sidebarOpenButton = document.getElementById('sidebar-open-button');
+
+        function closeSidebar() {
+            sidebar.classList.remove('active');
+            overlay.classList.remove('active');
+            sidebarOpenButton.setAttribute('aria-expanded', 'false');
+        }
+
+        sidebarOpenButton.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const willOpen = !sidebar.classList.contains('active');
+            sidebar.classList.toggle('active', willOpen);
+            overlay.classList.toggle('active', willOpen);
+            sidebarOpenButton.setAttribute('aria-expanded', String(willOpen));
+        });
+        overlay.addEventListener('click', closeSidebar);
+
+        window.toggleSidebar = function (menuId, element) {
             const menu = document.getElementById(menuId);
             const arrow = element.querySelector('.arrow');
-
-            if (menu.classList.contains('active')) {
-                menu.classList.remove('active');
-                arrow.classList.remove('open');
-            } else {
+            const willOpen = !menu.classList.contains('active');
+            document.querySelectorAll('.sub-menu.active').forEach(item => item.classList.remove('active'));
+            document.querySelectorAll('.sidebar li.active').forEach(item => item.classList.remove('active'));
+            document.querySelectorAll('.arrow.open').forEach(item => item.classList.remove('open'));
+            if (willOpen) {
                 menu.classList.add('active');
-                arrow.classList.add('open');
+                element.parentElement.classList.add('active');
+                if (arrow) arrow.classList.add('open');
             }
-        }
+        };
 
-        // Content Switching
-        function showContent(sectionId) {
-            // 1. Hide all sections
-            const sections = document.querySelectorAll('.content-section');
-            sections.forEach(sec => sec.classList.remove('active'));
-
-            // 2. Show selected section
-            document.getElementById(sectionId).classList.add('active');
-
-            // 3. Remove active class from all sidebar links
-            const allLinks = document.querySelectorAll('.sidebar a');
-            allLinks.forEach(link => link.parentElement.classList.remove('active'));
-
-            // 4. Add active class to clicked link
-            const clickedLink = event.currentTarget;
-            clickedLink.parentElement.classList.add('active');
-
-            // 5. Make sure parent Unit is highlighted
-            const parentUnit = clickedLink.closest('.sub-menu').parentElement;
-            parentUnit.classList.add('active');
-
-            // Scroll content to top
+        window.showContent = function (sectionId, clickedLink) {
+            document.querySelectorAll('.content-section').forEach(section => section.classList.remove('active'));
+            const target = document.getElementById(sectionId);
+            if (target) target.classList.add('active');
+            document.querySelectorAll('.sub-menu li').forEach(item => item.classList.remove('active'));
+            if (clickedLink) {
+                const item = clickedLink.closest('.sub-menu li');
+                const menu = clickedLink.closest('.sub-menu');
+                if (item) item.classList.add('active');
+                if (menu) {
+                    menu.classList.add('active');
+                    menu.parentElement.classList.add('active');
+                    const arrow = menu.parentElement.querySelector(':scope > a .arrow');
+                    if (arrow) arrow.classList.add('open');
+                }
+            }
+            if (window.innerWidth <= 900) closeSidebar();
             document.querySelector('.content-area').scrollTop = 0;
-        }
+        };
 
-        // Theme Toggle
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 900) closeSidebar();
+        });
+
+        // --- THEME TOGGLE ---
         const themeToggle = document.getElementById('theme-toggle');
         const savedTheme = localStorage.getItem('theme');
         if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
