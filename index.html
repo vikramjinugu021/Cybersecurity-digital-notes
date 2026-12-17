@@ -70,7 +70,8 @@
       border-bottom: 1px solid var(--color-border);
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 1000;
+      /* Ensure header stays on top */
     }
 
     .header-brand {
@@ -80,6 +81,7 @@
       font-weight: 700;
       font-size: 1.2rem;
       cursor: pointer;
+      z-index: 1001;
     }
 
     .header-brand-icon {
@@ -118,10 +120,11 @@
       position: absolute;
       background-color: var(--color-bg);
       min-width: 200px;
-      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
       border: 1px solid var(--color-border);
       border-radius: 8px;
-      z-index: 1000;
+      z-index: 9999;
+      /* Extremely high z-index to ensure it shows */
       top: 100%;
       left: 0;
       padding: 10px 0;
@@ -148,6 +151,7 @@
       display: flex;
       align-items: center;
       gap: 15px;
+      z-index: 1001;
     }
 
     .theme-toggle {
@@ -182,6 +186,17 @@
       cursor: pointer;
       font-family: inherit;
       color: var(--color-text);
+    }
+
+    /* Mobile Menu Toggle (Hidden on Desktop) */
+    .mobile-menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--color-text);
+      cursor: pointer;
+      padding: 5px;
+      z-index: 1001;
     }
 
     /* --- MAIN LAYOUT --- */
@@ -432,7 +447,61 @@
       color: #9ca3af;
     }
 
+    /* --- MOBILE RESPONSIVE STYLES --- */
     @media (max-width: 768px) {
+
+      /* Show Hamburger */
+      .mobile-menu-toggle {
+        display: block;
+      }
+
+      /* Style Mobile Nav Menu */
+      .header-nav {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background-color: var(--color-bg);
+        border-bottom: 1px solid var(--color-border);
+        padding: 20px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        z-index: 999;
+      }
+
+      /* Show nav when active */
+      .header-nav.active {
+        display: flex;
+      }
+
+      .header-nav .nav-link {
+        width: 100%;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--color-border);
+        justify-content: space-between;
+      }
+
+      .dropdown {
+        width: 100%;
+      }
+
+      .dropdown-menu {
+        position: static;
+        box-shadow: none;
+        border: none;
+        padding-left: 20px;
+        background-color: var(--color-bg-alt);
+      }
+
+      .dropdown:hover .dropdown-menu {
+        display: none;
+      }
+
+      .dropdown-menu.active {
+        display: block;
+      }
+
       .hero h1 {
         font-size: 2rem;
       }
@@ -446,6 +515,99 @@
         grid-template-columns: 1fr;
       }
     }
+
+
+    /* --- MOBILE NAVIGATION / RESPONSIVE SAFETY OVERRIDES --- */
+    @media (max-width: 768px) {
+      .site-header {
+        min-height: 64px;
+        height: auto;
+        padding: 10px 14px;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .header-brand {
+        min-width: 0;
+        flex: 1 1 auto;
+        font-size: clamp(1rem, 4vw, 1.15rem);
+      }
+
+      #mobile-menu-toggle.mobile-menu-toggle {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 44px;
+        width: 44px;
+        height: 44px;
+        position: relative;
+        z-index: 1102;
+        border-radius: 8px;
+      }
+
+      .header-nav {
+        display: none !important;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        width: 100%;
+        max-height: calc(100dvh - 64px);
+        overflow-y: auto;
+        padding: 12px 16px 18px;
+        gap: 0;
+        z-index: 1101;
+      }
+
+      .header-nav.active {
+        display: flex !important;
+      }
+
+      .header-nav .nav-link {
+        min-height: 44px;
+        padding: 12px 4px;
+        font-size: 1rem;
+      }
+
+      .dropdown-menu {
+        position: static;
+        width: 100%;
+        min-width: 0;
+        margin: 2px 0 8px;
+        padding: 4px 0 4px 14px;
+        box-shadow: none;
+        border: 0;
+        border-left: 2px solid var(--color-primary);
+        border-radius: 0;
+      }
+
+      .dropdown:hover .dropdown-menu { display: none; }
+      .dropdown-menu.active { display: block !important; }
+
+      .header-actions {
+        gap: 10px;
+        margin-left: auto;
+      }
+
+      .hero {
+        padding: 48px 16px;
+        margin-bottom: 28px;
+      }
+
+      .content-area { padding: 22px 14px; }
+      .container { width: 100%; }
+      img, video, iframe, canvas { max-width: 100%; }
+      table { max-width: 100%; }
+    }
+
+    @media (max-width: 420px) {
+      .site-header { padding: 8px 10px; }
+      .header-brand span { white-space: nowrap; }
+      .header-actions { gap: 8px; }
+      .user-menu-trigger { padding: 6px 9px; font-size: .85rem; }
+      .hero h1 { font-size: 1.65rem; }
+    }
+
   </style>
 </head>
 
@@ -462,22 +624,30 @@
       <span>CyberSec Hub</span>
     </a>
 
-    <nav class="header-nav">
-      <!-- COURSES DROPDOWN -->
-      <div class="dropdown">
-        <a href="#" class="nav-link">
+    <!-- Mobile Hamburger Menu -->
+    <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-controls="header-nav" aria-expanded="false">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="3" y1="12" x2="21" y2="12" />
+        <line x1="3" y1="6" x2="21" y2="6" />
+        <line x1="3" y1="18" x2="21" y2="18" />
+      </svg>
+    </button>
+
+    <nav class="header-nav" id="header-nav">
+      <div class="dropdown" id="courses-dropdown">
+        <a href="#" class="nav-link" onclick="toggleMobileDropdown(event)">
           Courses
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M6 9l6 6 6-6" />
           </svg>
         </a>
-        <div class="dropdown-menu">
-          <!-- Links to Unit 1 in cybersecurity.html -->
-          <a href="cybersecurity.html#u1-intro" class="dropdown-item">Cybersecurity</a>
+        <div class="dropdown-menu" id="courses-menu">
+          <!-- Change is here: ensure this link works -->
+          <a href="./cybersecurity.html#u1-intro" class="dropdown-item" onclick="closeMobileNav()">Cybersecurity</a>
         </div>
       </div>
 
-      <a href="#" class="nav-link">Resources</a>
+      <a href="resources.html" class="nav-link">Resources</a>
       <a href="#" class="nav-link">Assessments</a>
       <a href="#" class="nav-link">Progress</a>
       <a href="#" class="nav-link">About</a>
@@ -508,7 +678,6 @@
 
   <!-- Main Layout -->
   <div class="main-layout">
-    <!-- CONTENT AREA -->
     <main class="content-area">
 
       <!-- Hero Section -->
@@ -518,7 +687,7 @@
         <p>A complete, structured learning platform based on the JNTUA R26 Cybersecurity syllabus. Five units, 30 hours
           of content, hands-on labs, and industry-recognized resources.</p>
         <div class="hero-actions">
-          <a href="cybersecurity.html#u1-intro" class="btn btn-primary btn-lg">Start Learning</a>
+          <a href="./cybersecurity.html#u1-intro" class="btn btn-primary btn-lg">Start Learning</a>
           <a href="#" class="btn btn-outline btn-lg">Learn More</a>
         </div>
         <div class="hero-stats">
@@ -556,7 +725,7 @@
               <div class="unit-preview-body">
                 <p class="unit-preview-desc">Cyberspace evolution, CIA triad, digital footprint, threat actors, and
                   threat intelligence platforms.</p>
-                <div class="unit-preview-footer"><a href="cybersecurity.html#u1-intro"
+                <div class="unit-preview-footer"><a href="./cybersecurity.html#u1-intro"
                     class="btn btn-primary btn-sm">Start Unit 1</a></div>
               </div>
             </article>
@@ -570,7 +739,7 @@
               <div class="unit-preview-body">
                 <p class="unit-preview-desc">Malware taxonomy, cyber kill chain, phishing variants, social engineering,
                   and insider threats.</p>
-                <div class="unit-preview-footer"><a href="cybersecurity.html#u2-malware"
+                <div class="unit-preview-footer"><a href="./cybersecurity.html#u1-intro"
                     class="btn btn-primary btn-sm">Start Unit 2</a></div>
               </div>
             </article>
@@ -584,7 +753,7 @@
               <div class="unit-preview-body">
                 <p class="unit-preview-desc">Password management, MFA, safe browsing, email security, mobile device
                   security, and data backup.</p>
-                <div class="unit-preview-footer"><a href="cybersecurity.html#u3-password"
+                <div class="unit-preview-footer"><a href="./cybersecurity.html#u1-intro"
                     class="btn btn-primary btn-sm">Start Unit 3</a></div>
               </div>
             </article>
@@ -598,7 +767,7 @@
               <div class="unit-preview-body">
                 <p class="unit-preview-desc">Data protection, IT Act, cybercrime reporting, digital evidence basics, and
                   social media responsibility.</p>
-                <div class="unit-preview-footer"><a href="cybersecurity.html#u4-data-protection"
+                <div class="unit-preview-footer"><a href="./cybersecurity.html#u1-intro"
                     class="btn btn-primary btn-sm">Start Unit 4</a></div>
               </div>
             </article>
@@ -612,7 +781,7 @@
               <div class="unit-preview-body">
                 <p class="unit-preview-desc">Risk awareness, BEC recognition, digital payment security, social media
                   privacy, and IoT security.</p>
-                <div class="unit-preview-footer"><a href="cybersecurity.html#u5-risk"
+                <div class="unit-preview-footer"><a href="./cybersecurity.html#u1-intro"
                     class="btn btn-primary btn-sm">Start Unit 5</a></div>
               </div>
             </article>
@@ -636,18 +805,18 @@
           <h4>Navigation</h4>
           <ul class="footer-links">
             <li><a href="#">Course</a></li>
-            <li><a href="#">Resources</a></li>
+            <li><a href="resources.html">Resources</a></li>
             <li><a href="#">Progress</a></li>
           </ul>
         </div>
         <div>
           <h4>Units</h4>
           <ul class="footer-links">
-            <li><a href="cybersecurity.html#u1-intro">Unit 1 : Introduction to Cyberspace and cybersecurity</a></li>
-            <li><a href="cybersecurity.html#u2-malware">Unit 2 : Cyber Threats and Social Engineering</a></li>
-            <li><a href="cybersecurity.html#u3-password">Unit 3 : Personal Cyber Safety and Technologies</a></li>
-            <li><a href="cybersecurity.html#u4-data-protection">Unit 4 : Privacy, Cyber Ethics and Cyber Laws</a></li>
-            <li><a href="cybersecurity.html#u5-risk">Unit 5 : Cyber Hygiene and Secure Practices</a></li>
+            <li><a href="./cybersecurity.html#u1-intro">Unit 1 : Introduction to Cyberspace and cybersecurity</a></li>
+            <li><a href="./cybersecurity.html#u1-intro">Unit 2 : Cyber Threats and Social Engineering</a></li>
+            <li><a href="./cybersecurity.html#u1-intro">Unit 3 : Personal Cyber Safety and Technologies</a></li>
+            <li><a href="./cybersecurity.html#u1-intro">Unit 4 : Privacy, Cyber Ethics and Cyber Laws</a></li>
+            <li><a href="./cybersecurity.html#u1-intro">Unit 5 : Cyber Hygiene and Secure Practices</a></li>
           </ul>
         </div>
       </div>
@@ -669,6 +838,35 @@
       document.documentElement.setAttribute('data-theme', newTheme);
       localStorage.setItem('theme', newTheme);
     });
+
+    // Mobile Menu Toggle Logic
+    const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+    const headerNav = document.getElementById('header-nav');
+
+    mobileMenuToggle.addEventListener('click', () => {
+      const willOpen = !headerNav.classList.contains('active');
+      headerNav.classList.toggle('active', willOpen);
+      mobileMenuToggle.setAttribute('aria-expanded', String(willOpen));
+      if (!willOpen) document.getElementById('courses-menu').classList.remove('active');
+    });
+
+    // Close the mobile navigation after choosing a page
+    function closeMobileNav() {
+      if (window.innerWidth <= 768) {
+        headerNav.classList.remove('active');
+        mobileMenuToggle.setAttribute('aria-expanded', 'false');
+        document.getElementById('courses-menu').classList.remove('active');
+      }
+    }
+
+    // Mobile Dropdown Toggle
+    function toggleMobileDropdown(e) {
+      if (window.innerWidth <= 768) {
+        e.preventDefault(); // Prevent default link behavior on mobile
+        const menu = document.getElementById('courses-menu');
+        menu.classList.toggle('active');
+      }
+    }
   </script>
 </body>
 
